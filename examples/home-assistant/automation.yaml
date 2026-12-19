@@ -1,0 +1,44 @@
+# Timeline arrivals and departures at Home, as one automation.
+# Replace timeline-YOUR-RANDOM-ID with a long random string, and the actions with your own.
+
+- alias: "Timeline: Home"
+  id: timeline_home
+  mode: queued
+  triggers:
+    - trigger: webhook
+      webhook_id: timeline-YOUR-RANDOM-ID
+      allowed_methods: [POST]
+      local_only: false
+  conditions:
+    # Skip the test from Timeline's settings: nothing happened.
+    - condition: template
+      value_template: "{{ trigger.json.data.test | default(false) != true }}"
+    # Only stops at the saved place named Home.
+    - condition: template
+      value_template: "{{ (trigger.json.data.savedPlace or {}).get('name') == 'Home' }}"
+  actions:
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: "{{ trigger.json.name == 'stop.arrived' }}"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.hallway
+              data:
+                brightness_pct: 60
+            - action: notify.notify
+              data:
+                message: "{{ trigger.json.data.summary }}"
+        - conditions:
+            - condition: template
+              value_template: "{{ trigger.json.name == 'stop.left' }}"
+          sequence:
+            - action: light.turn_off
+              target:
+                entity_id: all
+            - action: climate.set_preset_mode
+              target:
+                entity_id: climate.living_room
+              data:
+                preset_mode: away

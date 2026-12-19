@@ -1,0 +1,324 @@
+{
+  "name": "Timeline arrivals",
+  "nodes": [
+    {
+      "id": "b6f0b0c1-0001-4000-8000-000000000001",
+      "name": "Timeline webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "timeline-arrivals",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "timeline",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "b6f0b0c1-0002-4000-8000-000000000002",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Checks Timeline's Standard Webhooks signature, then picks a route.\n// Needs NODE_FUNCTION_ALLOW_BUILTIN=crypto on your n8n instance.\nconst crypto = require('crypto');\n\nconst SECRET = 'whsec_PASTE_YOUR_SECRET'; // from timeline.place › Settings › Webhooks\nconst TOLERANCE_SECONDS = 300;\n\nconst item = $input.first();\nconst headers = item.json.headers;\n\n// The signature covers the exact bytes Timeline sent, so read the raw body.\nlet raw;\ntry {\n  raw = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\n} catch {\n  raw = JSON.stringify(item.json.body);\n}\n\nconst id = headers['webhook-id'] ?? '';\nconst timestamp = headers['webhook-timestamp'] ?? '';\nconst signatures = headers['webhook-signature'] ?? '';\nconst key = Buffer.from(SECRET.replace(/^whsec_/, ''), 'base64');\nconst expected = crypto.createHmac('sha256', key).update(`${id}.${timestamp}.${raw}`).digest();\n\nconst fresh = /^\\d+$/.test(timestamp) && Math.abs(Date.now() / 1000 - Number(timestamp)) <= TOLERANCE_SECONDS;\nconst signed = signatures.split(' ').some((part) => {\n  if (!part.startsWith('v1,')) return false;\n  const received = Buffer.from(part.slice(3), 'base64');\n  return received.length === expected.length && crypto.timingSafeEqual(received, expected);\n});\nif (!id || !fresh || !signed) return [{ json: { valid: false } }];\n\nconst event = JSON.parse(raw);\nconst saved = event.data.savedPlace?.name ?? '';\n\nlet route = 'quiet';\nif (event.data.test || event.name !== 'stop.arrived') route = 'quiet';\nelse if (saved === 'Home') route = 'home';\nelse if (saved === 'Work') route = 'work';\nelse if (/supermarket|grocer|trader joe|whole foods|kroger|target|safeway|publix|wegmans|costco/i.test(`${saved} ${event.data.place}`)) {\n  route = 'supermarket';\n}\n\nreturn [{ json: { valid: true, route, event } }];\n"
+      }
+    },
+    {
+      "id": "b6f0b0c1-0003-4000-8000-000000000003",
+      "name": "Signed by Timeline?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "valid",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b6f0b0c1-0004-4000-8000-000000000004",
+      "name": "Accept",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 204
+        }
+      }
+    },
+    {
+      "id": "b6f0b0c1-0005-4000-8000-000000000005",
+      "name": "Refuse",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        420
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "b6f0b0c1-0006-4000-8000-000000000006",
+      "name": "Route by place",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "route-home",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "home",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Home"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "route-work",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "work",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Work"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "route-supermarket",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "supermarket",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Supermarket"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Quiet"
+        }
+      }
+    },
+    {
+      "id": "b6f0b0c1-0007-4000-8000-000000000007",
+      "name": "Home: evening routine",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b6f0b0c1-0008-4000-8000-000000000008",
+      "name": "Work: morning brief",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        140
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b6f0b0c1-0009-4000-8000-000000000009",
+      "name": "Supermarket: shopping list",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b6f0b0c1-0010-4000-8000-000000000010",
+      "name": "Quiet",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        420
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Timeline webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Signed by Timeline?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signed by Timeline?": {
+      "main": [
+        [
+          {
+            "node": "Accept",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Refuse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accept": {
+      "main": [
+        [
+          {
+            "node": "Route by place",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by place": {
+      "main": [
+        [
+          {
+            "node": "Home: evening routine",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Work: morning brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supermarket: shopping list",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Quiet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">How Timeline MCP fits together</title>
+  <desc id="desc">1. Your iPhone records visits locally and for free. 2. With Timeline Pro, timeline.place/mcp serves resolved stops over OAuth 2.1, with 6 read and 3 write tools, MCP Events and Standard Webhooks, never raw GPS or photos. 3. Your agents and automations: Claude, ChatGPT, Cursor and Claude Code, Meta Muse, Grok Bot, Home Assistant, n8n and Workers.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff6b1a"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="399" rx="20" fill="#050505" stroke="#1f1f1f"/>
+
+  <text x="40" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="#858585">HOW IT FITS TOGETHER</text>
+
+  <!-- Cards -->
+  <rect x="40" y="70" width="320" height="300" rx="24" fill="#0d0d0d" stroke="#1f1f1f"/>
+  <rect x="440" y="70" width="320" height="300" rx="24" fill="#0d0d0d" stroke="#333333"/>
+  <rect x="840" y="70" width="320" height="300" rx="24" fill="#0d0d0d" stroke="#1f1f1f"/>
+
+  <!-- Arrows -->
+  <g stroke="#333333" stroke-width="2" fill="none">
+    <path d="M370 220 H428" marker-end="url(#arrow)"/>
+    <path d="M770 220 H828" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#858585" text-anchor="middle">
+    <text x="400" y="206">uploads</text>
+    <text x="800" y="206">MCP</text>
+    <text x="800" y="242">events</text>
+  </g>
+
+  <!-- Step numbers -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#ff6b1a">
+    <text x="68" y="108">01</text>
+    <text x="468" y="108">02</text>
+    <text x="868" y="108">03</text>
+  </g>
+
+  <!-- Headings -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f2f1ec">
+    <text x="68" y="136">Your iPhone</text>
+    <text x="868" y="136">Agents &amp; automations</text>
+  </g>
+  <text x="468" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#f2f1ec">timeline.place/mcp</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9a9a9a">
+    <text x="68" y="160">Local-first, free, works offline</text>
+    <text x="468" y="160">Optional, with Timeline Pro</text>
+    <text x="868" y="160">Whatever you connect</text>
+  </g>
+
+  <!-- Items -->
+  <g fill="#5f5f5f">
+    <circle cx="72" cy="199" r="3"/>
+    <circle cx="72" cy="227" r="3"/>
+    <circle cx="72" cy="255" r="3"/>
+    <circle cx="72" cy="283" r="3"/>
+
+    <circle cx="472" cy="199" r="3"/>
+    <circle cx="472" cy="227" r="3"/>
+    <circle cx="472" cy="255" r="3"/>
+
+    <circle cx="872" cy="199" r="3"/>
+    <circle cx="872" cy="227" r="3"/>
+    <circle cx="872" cy="255" r="3"/>
+    <circle cx="872" cy="283" r="3"/>
+    <circle cx="872" cy="311" r="3"/>
+    <circle cx="872" cy="339" r="3"/>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#cfcfcf">
+    <text x="86" y="204">iOS visit detection</text>
+    <text x="86" y="232">Photos backfill</text>
+    <text x="86" y="260">Google Timeline import</text>
+    <text x="86" y="288">No account needed</text>
+
+    <text x="486" y="204">OAuth 2.1 sign-in</text>
+    <text x="486" y="232">6 read + 3 write tools</text>
+    <text x="486" y="260">MCP Events + Standard Webhooks</text>
+
+    <text x="886" y="204">Claude</text>
+    <text x="886" y="232">ChatGPT</text>
+    <text x="886" y="260">Cursor / Claude Code</text>
+    <text x="886" y="288">Meta Muse</text>
+    <text x="886" y="316">Grok Bot</text>
+    <text x="886" y="344">Home Assistant / n8n / Workers</text>
+  </g>
+
+  <!-- Privacy boundary -->
+  <rect x="460" y="304" width="280" height="40" rx="20" fill="#1c1c1e" stroke="#333333"/>
+  <circle cx="482" cy="324" r="4" fill="#ff6b1a"/>
+  <text x="496" y="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f2f1ec">Resolved stops only</text>
+  <text x="496" y="335" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9a9a9a">No raw GPS samples, motion or photos</text>
+</svg>

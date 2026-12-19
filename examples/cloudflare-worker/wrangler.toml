@@ -1,0 +1,8 @@
+name = "timeline-webhooks"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+
+# The signing secret never goes in this file:
+#   npx wrangler secret put TIMELINE_WEBHOOK_SECRET
+# Optional, to get a push notification (for example an ntfy.sh topic):
+#   npx wrangler secret put NOTIFY_URL

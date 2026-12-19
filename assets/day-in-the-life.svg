@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">A Tuesday with a place-aware agent</title>
+  <desc id="desc">8:58 AM at Work: morning brief ready, 3 replies drafted, 10:00 notes pulled up. 12:40 PM at Blue Bottle Coffee: stays quiet, a quick coffee stop didn't match a rule. 5:45 PM at Trader Joe's: shopping list of oat milk, olive oil, sourdough and limes, pasta skipped because it was bought Sunday. 9:08 PM at Home: workout logged, 3-line journal note saved, living room lamp dimmed.</desc>
+
+  <rect x="0.5" y="0.5" width="1199" height="439" rx="20" fill="#050505" stroke="#1f1f1f"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="50" y="58" font-size="26" font-weight="700" letter-spacing="-0.5" fill="#f2f1ec">A Tuesday with a place-aware agent</text>
+    <text x="50" y="88" font-size="15" fill="#9a9a9a">Silence by default: it only speaks up when a stop matches one of your rules.</text>
+  </g>
+
+  <!-- Cards -->
+  <rect x="50" y="120" width="263" height="280" rx="24" fill="#0d0d0d" stroke="#1f1f1f"/>
+  <rect x="329" y="120" width="263" height="280" rx="24" fill="#050505" stroke="#1f1f1f" stroke-dasharray="4 5"/>
+  <rect x="608" y="120" width="263" height="280" rx="24" fill="#0d0d0d" stroke="#1f1f1f"/>
+  <rect x="887" y="120" width="263" height="280" rx="24" fill="#0d0d0d" stroke="#1f1f1f"/>
+
+  <!-- Daylight dots -->
+  <circle cx="78" cy="160" r="6" fill="#ffb23f"/>
+  <circle cx="357" cy="160" r="6" fill="#ff6b1a" fill-opacity="0.55"/>
+  <circle cx="636" cy="160" r="6" fill="#ff4d8d"/>
+  <circle cx="915" cy="160" r="6" fill="#7c83ff"/>
+
+  <!-- Times -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">
+    <text x="94" y="165" fill="#cfcfcf">8:58 AM</text>
+    <text x="373" y="165" fill="#858585">12:40 PM</text>
+    <text x="652" y="165" fill="#cfcfcf">5:45 PM</text>
+    <text x="931" y="165" fill="#cfcfcf">9:08 PM</text>
+  </g>
+
+  <!-- Places -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700">
+    <text x="78" y="200" fill="#f2f1ec">Work</text>
+    <text x="357" y="200" fill="#9a9a9a">Blue Bottle Coffee</text>
+    <text x="636" y="200" fill="#f2f1ec">Trader Joe's</text>
+    <text x="915" y="200" fill="#f2f1ec">Home</text>
+  </g>
+
+  <!-- Dividers -->
+  <g stroke="#1f1f1f">
+    <path d="M78 222 H285"/>
+    <path d="M357 222 H564"/>
+    <path d="M636 222 H843"/>
+    <path d="M915 222 H1122"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">
+    <text x="78" y="250" fill="#ff6b1a">AGENT</text>
+    <text x="357" y="250" fill="#5f5f5f">SILENT</text>
+    <text x="636" y="250" fill="#ff6b1a">AGENT</text>
+    <text x="915" y="250" fill="#ff6b1a">AGENT</text>
+  </g>
+
+  <!-- Messages -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">
+    <text fill="#cfcfcf">
+      <tspan x="78" y="278">Morning brief ready:</tspan>
+      <tspan x="78" y="300">3 replies drafted,</tspan>
+      <tspan x="78" y="322">10 AM notes pulled up.</tspan>
+    </text>
+    <text fill="#858585">
+      <tspan x="357" y="278">Stays quiet.</tspan>
+      <tspan x="357" y="300">Quick coffee stop didn't</tspan>
+      <tspan x="357" y="322">match a rule.</tspan>
+    </text>
+    <text fill="#cfcfcf">
+      <tspan x="636" y="278">Shopping list: oat milk,</tspan>
+      <tspan x="636" y="300">olive oil, sourdough,</tspan>
+      <tspan x="636" y="322">limes. Skipped pasta</tspan>
+      <tspan x="636" y="344">(bought Sunday).</tspan>
+    </text>
+    <text fill="#cfcfcf">
+      <tspan x="915" y="278">Workout logged, 3-line</tspan>
+      <tspan x="915" y="300">journal note saved,</tspan>
+      <tspan x="915" y="322">living room lamp dimmed.</tspan>
+    </text>
+  </g>
+
+  <!-- Rules -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#858585">
+    <text x="78" y="378">rule: first Work arrival</text>
+    <text x="357" y="378">no rule matched</text>
+    <text x="636" y="378">rule: any grocery store</text>
+    <text x="915" y="378">rule: arrived Home</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "name": "timeline-mcp",
+  "version": "1.0.0",
+  "description": "Verify and parse Timeline's signed arrival and departure webhooks (Standard Webhooks), with starter examples for Node, Cloudflare Workers, Home Assistant and n8n.",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test"
+  },
+  "author": "Marcel Marais",
+  "license": "MIT",
+  "homepage": "https://timeline.place",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcelmarais/timeline-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "location-history",
+    "webhooks",
+    "standard-webhooks",
+    "iphone"
+  ],
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "typescript": "5.9.3",
+    "vitest": "5.0.5"
+  }
+}

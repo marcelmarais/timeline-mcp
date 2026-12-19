@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "timeline": {
+      "type": "http",
+      "url": "https://timeline.place/mcp"
+    }
+  }
+}
