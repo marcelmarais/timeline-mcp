@@ -3,8 +3,12 @@
   "name": "place.timeline/timeline",
   "title": "Timeline: Trips & Places",
   "description": "Ask agents about your iPhone location history: stops, trips, saved places, notes and arrival events.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://timeline.place",
+  "repository": {
+    "url": "https://github.com/marcelmarais/timeline-mcp",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://timeline.place/icon.png",
