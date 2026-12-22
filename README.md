@@ -139,7 +139,7 @@ Supports single or rotated `whsec_` secrets, multi-signature headers, and config
 
 - [**`examples/node-server`**](examples/node-server) — Node receiver with verification, deduplication, and saved-place routing
 - [**`examples/cloudflare-worker`**](examples/cloudflare-worker) — single-file Web Crypto verifier ready for `npx wrangler deploy`
-- [**`examples/home-assistant`**](examples/home-assistant) — Home Assistant webhook automation YAML for arriving/leaving Home
+- [**`examples/home-assistant`**](examples/home-assistant) — Home Assistant blueprint for arriving at or leaving a saved place, plus the plain YAML
 - [**`examples/n8n`**](examples/n8n) — importable n8n workflow branching by place
 - [**`prompts/proactive-rules.md`**](prompts/proactive-rules.md) — prompt rules (silence-by-default, grocery list, office brief, gym log, state tax residency days, client-site recap)
 

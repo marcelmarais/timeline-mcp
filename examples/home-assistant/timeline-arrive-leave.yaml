@@ -1,0 +1,114 @@
+blueprint:
+  name: Timeline - arrive at or leave a place
+  author: Marcel Marais
+  description: >
+    Run actions when your iPhone reports that you arrived at or left one of your saved places in
+    [Timeline](https://timeline.place), such as Home, Work or Gym. No zones to set up in Home Assistant.
+
+
+    You need Timeline Pro, and a Home Assistant that can be reached from the internet over HTTPS.
+    [Setup guide](https://timeline.place/guides/home-assistant-location-automations)
+
+
+    Arrivals usually come a minute or two after you get there, and departures a few minutes after you leave.
+    Anyone who knows the webhook ID can trigger this, so don't use it to unlock doors or turn off an alarm.
+  domain: automation
+  source_url: https://github.com/marcelmarais/timeline-mcp/blob/main/examples/home-assistant/timeline-arrive-leave.yaml
+  homeassistant:
+    min_version: 2024.10.0
+  input:
+    webhook_id:
+      name: Webhook ID
+      description: >
+        A long random string you make up, such as one from a password manager. Letters, numbers and dashes only.
+        Treat it like a password. Automations for other places can use the same one.
+      selector:
+        text:
+    place:
+      name: Saved place
+      description: The name of the place, as it's saved in Timeline.
+      default: Home
+      selector:
+        text:
+    arrive_actions:
+      name: When I arrive
+      description: "In a notification, {{ summary }} gives a sentence such as “Arrived at Home (saved place) at 18:16.”"
+      default: []
+      selector:
+        action:
+    leave_actions:
+      name: When I leave
+      default: []
+      selector:
+        action:
+    options:
+      name: Options
+      icon: mdi:tune
+      collapsed: true
+      input:
+        extra_conditions:
+          name: Only if
+          description: Conditions that must also be true, such as after sunset or nobody else being home.
+          default: []
+          selector:
+            condition:
+        max_age:
+          name: Ignore events older than
+          description: If your iPhone was offline, an arrival or departure can turn up hours later.
+          default: 30
+          selector:
+            number:
+              min: 5
+              max: 360
+              step: 5
+              unit_of_measurement: minutes
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: webhook
+    webhook_id: !input webhook_id
+    allowed_methods: [POST]
+    local_only: false
+
+variables:
+  place: !input place
+  max_age: !input max_age
+  # Empty when something other than Timeline posts here, so nothing matches and nothing is logged.
+  body: "{{ trigger.json | default({}, true) }}"
+  stop: "{{ body.data | default({}, true) }}"
+  is_test: "{{ stop.test | default(false) }}"
+  # One sentence for notifications, such as "Arrived at Home (saved place) at 18:16."
+  summary: "{{ stop.summary | default('') }}"
+
+conditions:
+  - condition: or
+    conditions:
+      - condition: template
+        value_template: "{{ is_test }}"
+      - condition: and
+        conditions:
+          - condition: template
+            value_template: >
+              {{ (stop.savedPlace | default({}, true)).name | default('') | lower | trim == place | lower | trim }}
+          - condition: template
+            value_template: >
+              {{ now().timestamp() - as_timestamp(body.timestamp | default(0), 0) <= max_age * 60 }}
+          - condition: and
+            conditions: !input extra_conditions
+
+actions:
+  - choose:
+      # Home Assistant answers 200 even to a wrong webhook ID, so only this shows that a test really arrived.
+      - conditions: "{{ is_test }}"
+        sequence:
+          - action: persistent_notification.create
+            data:
+              title: Timeline is connected
+              message: "The test reached “{{ this.attributes.friendly_name }}”. Its actions run when you arrive at or leave {{ place }}."
+              notification_id: "timeline_test_{{ this.entity_id }}"
+      - conditions: "{{ body.name == 'stop.arrived' }}"
+        sequence: !input arrive_actions
+      - conditions: "{{ body.name == 'stop.left' }}"
+        sequence: !input leave_actions
