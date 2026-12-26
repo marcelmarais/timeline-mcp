@@ -62,7 +62,20 @@ The user does these steps. Never ask them to paste a password, token or signing 
 3. In the browser, sign in with the same Apple or Google account as on the iPhone.
 4. Start a new Hermes session.
 
-To leave out the three tools that change things, run `hermes mcp configure timeline` and uncheck `add_note`, `choose_place` and `choose_travel`.
+To leave out the three tools that change things when using the Timeline plugin, use the following setting.
+
+In your Hermes `config.yaml` (normally `~/.hermes/config.yaml`), merge this into the existing configuration:
+
+```yaml
+plugins:
+  mcp_tools:
+    timeline:
+      exclude: [add_note, choose_place, choose_travel]
+```
+
+If you already have an `include` list for `timeline`, remove these three names from that list instead; it takes precedence over `exclude`. If you have an `exclude` list, add the three names to it. Start a new session after saving, and restart the gateway if you use arrival or departure events. This hides the tools in your Hermes installation; it does not revoke their server-side permissions.
+
+If you added the server manually rather than installing the plugin, run `hermes mcp`, select Timeline, and turn off the same three tools.
 
 ### Act on arrivals and departures
 
