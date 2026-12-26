@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "timeline-location-history",
+  "version": "1.0.0",
+  "description": "Answer questions about where you've been from your iPhone's Timeline history, and act when you arrive at or leave a place. Needs Timeline Pro.",
+  "author": {
+    "name": "Marcel Marais",
+    "url": "https://github.com/marcelmarais"
+  },
+  "homepage": "https://timeline.place",
+  "repository": "https://github.com/marcelmarais/timeline-mcp",
+  "license": "MIT",
+  "keywords": ["location", "location-history", "iphone", "mcp", "webhooks"]
+}
