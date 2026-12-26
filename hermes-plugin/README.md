@@ -15,7 +15,7 @@ I'm Marcel, and I make Timeline and this plugin.
 2. Install the plugin:
 
    ```bash
-   hermes plugins install marcelmarais/timeline-mcp/hermes-plugin
+   hermes plugins install marcelmarais/timeline-mcp/hermes-plugin --enable
    ```
 
 3. Sign in with the same Apple or Google account:
